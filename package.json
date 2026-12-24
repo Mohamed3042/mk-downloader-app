@@ -1,0 +1,156 @@
+{
+  "name": "mk-downloader",
+  "version": "3.2.0",
+  "private": true,
+  "description": "Save a video or a sound from a web page as MP4 or MP3.",
+  "author": "Mohamed3042",
+  "license": "GPL-3.0-or-later",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "tsx --test tests/*.test.ts",
+    "tools": "node scripts/prepare-tools.mjs",
+    "tools:mac": "node scripts/prepare-tools.mjs mac-universal",
+    "icons": "node scripts/icons.mjs",
+    "package:win": "npm run build && electron-builder --win nsis --x64",
+    "package:mac": "npm run build && electron-builder --mac dmg --universal"
+  },
+  "build": {
+    "appId": "com.mohamed.mkdownloader",
+    "productName": "MK Downloader",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "build/icon.png",
+      "build/trayTemplate.png",
+      "build/trayTemplate@2x.png"
+    ],
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "THIRD-PARTY-NOTICES.md",
+        "to": "THIRD-PARTY-NOTICES.md"
+      },
+      {
+        "from": "licenses",
+        "to": "tools/licenses/upstream"
+      },
+      {
+        "from": "extension",
+        "to": "extension",
+        "filter": [
+          "**/*",
+          "!pairing.json"
+        ]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "signExecutable": false,
+      "extraResources": [
+        {
+          "from": "vendor/win-x64",
+          "to": "tools"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "MK-Downloader-${version}-mac-universal.${ext}",
+      "icon": "build/icon.icns",
+      "category": "public.app-category.utilities",
+      "identity": "-",
+      "minimumSystemVersion": "12.0",
+      "extendInfo": {
+        "NSDownloadsFolderUsageDescription": "Save the media you choose to your Downloads folder."
+      },
+      "hardenedRuntime": false,
+      "signIgnore": [
+        "/Contents/Resources/tools/"
+      ]
+    },
+    "artifactName": "MK-Downloader-${version}-${os}-${arch}.${ext}",
+    "protocols": [
+      {
+        "name": "MK Downloader",
+        "schemes": [
+          "mkdownloader"
+        ]
+      }
+    ],
+    "dmg": {
+      "background": "build/dmg-background.png",
+      "window": {
+        "width": 660,
+        "height": 400
+      },
+      "iconSize": 112,
+      "contents": [
+        {
+          "x": 180,
+          "y": 170,
+          "type": "file"
+        },
+        {
+          "x": 480,
+          "y": 170,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "afterPack": "build/after-pack.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource-variable/source-sans-3": "5.3.0",
+    "@fontsource/ibm-plex-sans-arabic": "5.3.0",
+    "lucide-react": "1.47.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tldts": "7.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "electron": "44.4.3",
+    "electron-builder": "26.15.3",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.3",
+    "ffmpeg-static": "5.3.0",
+    "playwright": "1.63.0",
+    "sharp": "0.35.4",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.0"
+  },
+  "type": "module"
+}

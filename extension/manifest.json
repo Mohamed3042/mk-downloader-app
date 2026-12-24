@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "MK Downloader",
+  "version": "3.2.0",
+  "description": "A bubble floats when a page has video. Click it, click Download, and the file saves.",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApXYEluBCjNFAtUzWb6KmK+XGsyHpAinmMAtA/e+xBWusG+HTtio/vxviZbY0KW8aPO+KOFFsPUHb9xIHMkhYieX1KJKrVKAKB4J6fF/DB1OhP0Av9qrP0uekKfTQmpjWnSJPmcFcyjTJEdB+XBn+c+SDOiD268a9WyuIN7ddysyuVK7PdTPawdpduMGvp6hz5LY1WfS2AeJ//t7mIvgWSTmjK8Ynbi4d0/vhApXYGwjWEjD5ydbcUe6BvwJytfphK/odPJGj4r02mBt5X7QtBHQbizIOTdF0ZZOulhOM1mBcRbZoZq+FOec/OHvwUzUdnu0nGzrX0k2lxCiSNGaQfwIDAQAB",
+  "permissions": ["storage", "webRequest", "cookies", "scripting", "contextMenus"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["lib/detect.js", "lib/strings.js", "lib/ui.js", "content.js"],
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["ear.js"],
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_title": "MK Downloader",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }
+}

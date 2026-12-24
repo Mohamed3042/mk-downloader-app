@@ -1,0 +1,350 @@
+{
+ "_note": "Real ffprobe answers (-show_streams -show_format), trimmed to the keys probeVerdict reads. The chunked-*, octet-mp3, ts-* (except ts-tables-only) and icy-* entries are answers of ffprobe 4.0.2; 6.1.1 gives the same verdicts. tty-text to mp3-file come from tiny files made with the vendored ffmpeg. mp3-finite-pipe is a finite MP3 read through a pipe: it states neither a duration nor a size, and it is still a real file. The chunked-* and octet-mp3 entries are finite files a server sent with no Content-Length; ts-midgop and ts-late-audio are TS files that start mid-GOP or whose audio starts late (sent with a size); icy-ogg-stream is an endless Icecast-like Ogg stream with icy-* headers, the kind of no-duration, no-size answer that is refused (icy-* tags; mpjpeg is the other sign).",
+ "tty-text": {
+  "streams": [
+   {
+    "codec_type": "video",
+    "codec_name": "ansi",
+    "width": 640,
+    "height": 400,
+    "duration": "0.040000",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "tty",
+   "duration": "0.040000",
+   "size": "29"
+  }
+ },
+ "pcx-picture": {
+  "streams": [
+   {
+    "codec_type": "video",
+    "codec_name": "pcx",
+    "width": 8,
+    "height": 8,
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "pcx_pipe",
+   "size": "176"
+  }
+ },
+ "pbm-picture": {
+  "streams": [
+   {
+    "codec_type": "video",
+    "codec_name": "pbm",
+    "width": 8,
+    "height": 8,
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "pbm_pipe",
+   "size": "15"
+  }
+ },
+ "dpx-picture": {
+  "streams": [
+   {
+    "codec_type": "video",
+    "codec_name": "dpx",
+    "width": 8,
+    "height": 8,
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "dpx_pipe",
+   "size": "1856"
+  }
+ },
+ "ts-tables-only": {
+  "streams": [
+   {
+    "codec_type": "video",
+    "codec_name": "mpeg2video",
+    "width": 0,
+    "height": 0,
+    "disposition": {
+     "attached_pic": 0
+    }
+   },
+   {
+    "codec_type": "audio",
+    "codec_name": "mp3",
+    "sample_rate": "0",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "mpegts",
+   "size": "564"
+  }
+ },
+ "webm-no-duration": {
+  "streams": [
+   {
+    "codec_type": "video",
+    "codec_name": "vp8",
+    "width": 16,
+    "height": 16,
+    "disposition": {
+     "attached_pic": 0
+    }
+   },
+   {
+    "codec_type": "audio",
+    "codec_name": "opus",
+    "sample_rate": "48000",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "matroska,webm",
+   "size": "10727"
+  }
+ },
+ "mp3-file": {
+  "streams": [
+   {
+    "codec_type": "audio",
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "duration": "0.339592",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "mp3",
+   "duration": "0.339592",
+   "size": "2943"
+  }
+ },
+ "mp3-finite-pipe": {
+  "streams": [
+   {
+    "codec_type": "audio",
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "mp3"
+  }
+ },
+ "chunked-wav": {
+  "streams": [
+   {
+    "codec_type": "audio",
+    "codec_name": "pcm_s16le",
+    "sample_rate": "44100",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "wav",
+   "tags": {
+    "encoder": "Lavf60.16.100"
+   }
+  }
+ },
+ "chunked-ts-vod": {
+  "streams": [
+   {
+    "codec_type": "video",
+    "codec_name": "h264",
+    "width": 320,
+    "height": 240,
+    "disposition": {
+     "attached_pic": 0
+    }
+   },
+   {
+    "codec_type": "audio",
+    "codec_name": "aac",
+    "sample_rate": "44100",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "mpegts"
+  }
+ },
+ "chunked-webm-recorder": {
+  "streams": [
+   {
+    "codec_type": "video",
+    "codec_name": "vp8",
+    "width": 320,
+    "height": 240,
+    "disposition": {
+     "attached_pic": 0
+    }
+   },
+   {
+    "codec_type": "audio",
+    "codec_name": "opus",
+    "sample_rate": "48000",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "matroska,webm",
+   "tags": {
+    "ENCODER": "Lavf60.16.100"
+   }
+  }
+ },
+ "chunked-ogg-opus": {
+  "streams": [
+   {
+    "codec_type": "audio",
+    "codec_name": "opus",
+    "sample_rate": "48000",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "ogg"
+  }
+ },
+ "chunked-ogg-vorbis": {
+  "streams": [
+   {
+    "codec_type": "audio",
+    "codec_name": "vorbis",
+    "sample_rate": "44100",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "ogg"
+  }
+ },
+ "octet-mp3": {
+  "streams": [
+   {
+    "codec_type": "audio",
+    "codec_name": "mp3",
+    "sample_rate": "44100",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "mp3",
+   "tags": {
+    "encoder": "Lavf60.16.100"
+   }
+  }
+ },
+ "ts-midgop": {
+  "streams": [
+   {
+    "codec_type": "video",
+    "codec_name": "h264",
+    "width": 0,
+    "height": 0,
+    "duration": "7.880000",
+    "disposition": {
+     "attached_pic": 0
+    }
+   },
+   {
+    "codec_type": "audio",
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "duration": "7.893333",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "mpegts",
+   "duration": "8.021333",
+   "size": "28049976"
+  }
+ },
+ "ts-late-audio": {
+  "streams": [
+   {
+    "codec_type": "video",
+    "codec_name": "h264",
+    "width": 640,
+    "height": 360,
+    "duration": "30.000000",
+    "disposition": {
+     "attached_pic": 0
+    }
+   },
+   {
+    "codec_type": "audio",
+    "codec_name": "aac",
+    "sample_rate": "0",
+    "duration": "30.000000",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "mpegts",
+   "duration": "30.000000",
+   "size": "808212"
+  }
+ },
+ "icy-ogg-stream": {
+  "streams": [
+   {
+    "codec_type": "audio",
+    "codec_name": "vorbis",
+    "sample_rate": "44100",
+    "disposition": {
+     "attached_pic": 0
+    }
+   }
+  ],
+  "format": {
+   "format_name": "ogg",
+   "tags": {
+    "icy-name": "Test Radio",
+    "icy-genre": "Test",
+    "icy-br": "80",
+    "icy-pub": "0"
+   }
+  }
+ }
+}

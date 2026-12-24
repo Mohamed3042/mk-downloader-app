@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MK Downloader install guide</title>
+<!-- One source, two A4 pages: English, then Arabic. scripts/install-guide.mjs fills in {{version}} from package.json,
+     embeds the fonts and renders the PDF and the two PNGs. Drawings are inline SVG, written once in <template>s. -->
+<style>
+@font-face{font-family:'Manrope Variable';font-style:normal;font-weight:200 800;src:url(../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2) format('woff2-variations')}
+@font-face{font-family:'Source Sans 3 Variable';font-style:normal;font-weight:200 900;src:url(../../node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2) format('woff2-variations')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;src:url(../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;src:url(../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;src:url(../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2')}
+
+:root{
+  --bg:#f3f4f5;--surface:#fff;--soft:#f6f7f8;--ink:#1c1f24;--muted:#5c636e;--line:#dfe2e6;--edge:#8c939d;
+  --tint:#eaf1ff;--blue:#205bd8;--smartscreen:#0b5cad;
+  --heading:'Manrope Variable','IBM Plex Sans Arabic',sans-serif;
+  --text:'Source Sans 3 Variable','IBM Plex Sans Arabic',sans-serif;
+  --mono:'Cascadia Mono',Consolas,ui-monospace,monospace;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:14.7px/1.5 var(--text);font-synthesis:none;-webkit-font-smoothing:antialiased}
+::selection{background:var(--tint);color:var(--ink)}
+h1,h2,p,ol,figure{margin:0;padding:0}
+
+.page{width:210mm;height:297mm;padding:32px 44px 26px;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:var(--bg);break-after:page}
+.page:last-child{break-after:auto}
+
+/* Header */
+.top{display:flex;align-items:center;gap:14px}
+.mark{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:13px;background:var(--blue);color:#fff}
+.title{flex:1;display:flex;flex-direction:column;gap:3px}
+.brand{font:750 16px/1.1 var(--heading);letter-spacing:-.01em;color:var(--muted)}
+h1{font:800 30px/1.05 var(--heading);letter-spacing:-.025em}
+.version{align-self:flex-end;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums;padding-block-end:3px}
+.lead{font-size:16px;color:var(--ink);margin-block-start:-2px}
+
+/* Sections */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 22px 9px}
+h2{font:750 19px/1.25 var(--heading);letter-spacing:-.015em;padding-block-end:4px}
+.steps{list-style:none}
+.step{display:grid;grid-template-columns:28px 1fr;column-gap:12px;padding-block:7px;border-block-start:1px solid var(--line)}
+.step:first-child{border-block-start:0}
+.n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font:750 15px/1 var(--heading);margin-block-start:-1px}
+.t{min-width:0;padding-block-start:2px}
+.t b{font-weight:650;color:var(--ink)}
+.t bdi,.bubble-card bdi{white-space:nowrap}
+[data-drawing] svg{direction:ltr;unicode-bidi:isolate}
+.file{unicode-bidi:isolate;direction:ltr;display:inline-block;font:14px/1.45 var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.latin{unicode-bidi:isolate;direction:ltr}
+.nb{white-space:nowrap}
+.note{color:var(--muted)}
+
+/* Windows: the blue box, before and after */
+.pair{display:flex;align-items:flex-start;gap:10px;margin-block-start:10px}
+.pair figure{display:flex;flex-direction:column;gap:6px}
+.pair figure svg{display:block;width:236px;height:auto;border-radius:3px}
+figcaption{font-size:15px;line-height:1.3;color:var(--muted)}
+figcaption b{color:var(--ink);font-weight:650}
+.then{flex:none;align-self:center;margin-block-end:28px;color:var(--blue)}
+
+/* Mac: steps beside the drawing that shows them */
+.mac-row{display:grid;grid-template-columns:1fr 228px;column-gap:20px;align-items:center;border-block-start:1px solid var(--line)}
+.mac-row:first-of-type{border-block-start:0}
+.mac-row .step{border-block-start:1px solid var(--line)}
+.mac-row .step:first-child{border-block-start:0}
+.mac-row svg{display:block;width:228px;height:auto}
+.mac-row figure{padding-block:8px}
+
+/* The blue bubble */
+.bubble-card{padding-block-end:14px;display:grid;grid-template-columns:1fr 150px;column-gap:20px;align-items:center}
+.bubble-card p+p{margin-block-start:6px}
+.bubble-card svg{display:block;width:150px;height:auto}
+
+/* Short tips under the steps */
+.tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tip{padding-block:7px;border-block-start:1px solid var(--line)}
+.tip:first-child{border-block-start:0}
+.tip b{font-weight:650;color:var(--ink)}
+.tip bdi{white-space:nowrap}
+.page:lang(ar) .tip{line-height:1.55}
+.page:lang(ar) .tip b{font-weight:600}
+.keep{margin-block-start:2px;padding-block:8px 6px;border-block-start:1px solid var(--line)}
+.keep b{font-weight:650}
+.page:lang(ar) .keep{line-height:1.55}
+.bubble-row{display:grid;grid-template-columns:1fr 228px;column-gap:20px;align-items:center}
+.bubble-row svg{display:block;width:228px;height:auto}
+.foot{margin-block-start:auto;display:flex;flex-direction:column;gap:2px;font-size:14.7px;line-height:1.45;color:var(--muted);padding-inline:2px}
+.foot b{color:var(--ink);font-weight:650}
+
+/* Drawing parts (same family as the app's setup sheet) */
+.d-frame{fill:var(--surface);stroke:var(--edge);stroke-width:1}
+.d-bar{fill:var(--soft)}
+.d-rule{stroke:var(--line);stroke-width:1}
+.d-dot,.d-line{fill:var(--line)}
+.d-soft{fill:var(--soft);stroke:var(--line);stroke-width:1}
+.d-accent{fill:var(--blue)}
+.d-halo{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:5 3.5}
+.d-label{font:600 12px var(--text);fill:var(--ink)}
+.d-small{font:400 10.5px var(--text);fill:var(--muted)}
+.d-badge circle{fill:var(--blue);stroke:#fff;stroke-width:2}
+.d-badge text{font:750 12px var(--heading);fill:#fff;text-anchor:middle}
+.ss-bg{fill:var(--smartscreen)}
+.ss-title{font:400 17px var(--text);fill:#fff}
+.ss-text{fill:#fff;opacity:.55}
+.ss-link{font:600 13px var(--text);fill:#fff;text-decoration:underline}
+.ss-button{fill:none;stroke:#fff;stroke-width:1.5}
+.ss-label{font:600 12.5px var(--text);fill:#fff;text-anchor:middle}
+.ss-ring{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:5 3.5}
+
+/* Arabic page */
+.page:lang(ar){font-family:'IBM Plex Sans Arabic','Source Sans 3 Variable',sans-serif}
+.page:lang(ar) :is(h1,h2,.brand,.version,.lead,.t,figcaption,.foot,p){letter-spacing:0}
+.page:lang(ar) .brand{font-family:var(--heading)}
+.page:lang(ar) :is(h1,h2){font-family:'IBM Plex Sans Arabic','Manrope Variable',sans-serif;font-weight:700}
+.page:lang(ar) .t,.page:lang(ar) .bubble-card p{line-height:1.55}
+.page:lang(ar) .t b,.page:lang(ar) figcaption b,.page:lang(ar) .foot b{font-weight:600}
+.page[dir=rtl] .then{transform:scaleX(-1)}
+</style>
+</head>
+<body>
+
+<!-- ============================== English ============================== -->
+<article class="page" lang="en" dir="ltr">
+  <header class="top">
+    <span class="mark" data-drawing="mark"></span>
+    <div class="title"><div class="brand">MK Downloader</div><h1>Install guide</h1></div>
+    <div class="version">Version {{version}}</div>
+  </header>
+  <p class="lead">Paste a link, or click the blue button on a video page, and save it as an <b>MP4 video</b> or an <b>MP3 audio</b> file. Windows and macOS each show one warning the first time: follow the steps for your computer.</p>
+
+  <section class="card" data-section="windows">
+    <h2>On Windows</h2>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><div class="t">Open the file <span class="file">MK-Downloader-{{version}}-win-x64.exe</span></div></li>
+      <li class="step"><span class="n">2</span><div class="t">A blue box says “Windows protected your PC”. This is normal: the app is not signed. Click <b>More info</b>, then <b>Run anyway</b>.
+        <div class="pair">
+          <figure><span data-drawing="smartscreen-1"></span><figcaption>First click <b>More info</b></figcaption></figure>
+          <span class="then" data-drawing="then"></span>
+          <figure><span data-drawing="smartscreen-2"></span><figcaption>Then click <b>Run anyway</b></figcaption></figure>
+        </div>
+      </div></li>
+      <li class="step"><span class="n">3</span><div class="t">The app installs by itself and opens. From now on it starts with Windows and waits in the tray, next to the clock.</div></li>
+    </ol>
+  </section>
+
+  <section class="card" data-section="mac">
+    <h2>On a Mac, if you built the app yourself</h2>
+    <div class="mac-row">
+      <ol class="steps">
+        <li class="step"><span class="n">1</span><div class="t">Open the file <span class="file">MK-Downloader-{{macVersion}}-mac-universal.dmg</span> and drag MK Downloader onto the <b>Applications</b> folder.</div></li>
+        <li class="step"><span class="n">2</span><div class="t">Open MK Downloader from Applications. A message says Apple could not verify it. Click <b>Done</b> <span class="note">(not “Move to Trash”)</span>.</div></li>
+      </ol>
+      <figure data-drawing="dmg"></figure>
+    </div>
+    <div class="mac-row">
+      <ol class="steps">
+        <li class="step"><span class="n">3</span><div class="t">Open <b>System Settings</b>, choose <b>Privacy &amp; Security</b>, scroll to the bottom and click <b>Open Anyway</b>.</div></li>
+        <li class="step"><span class="n">4</span><div class="t">Click <b>Open Anyway</b> once more and type your Mac password. This is needed only the first time.</div></li>
+      </ol>
+      <figure data-drawing="privacy"></figure>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><b>Why the warning?</b> The app has no paid certificate, so Windows and macOS ask once.</p>
+    <p>Protected (DRM) video is never downloaded.</p>
+  </footer>
+</article>
+
+<article class="page" lang="en" dir="ltr">
+  <header class="top">
+    <span class="mark" data-drawing="mark"></span>
+    <div class="title"><div class="brand">MK Downloader</div><h1>The blue button</h1></div>
+    <div class="version">Version {{version}}</div>
+  </header>
+  <p class="lead">Chrome, Edge and Brave get a small blue button on pages with video. One click sends the video to MK Downloader.</p>
+
+  <section class="card" data-section="bubble">
+    <h2>Add the blue button (one time)</h2>
+    <div class="bubble-row">
+      <ol class="steps">
+        <li class="step"><span class="n">1</span><div class="t">In MK Downloader click <b>Add the bubble</b>, choose your browser and open its extensions page as the first step says.</div></li>
+        <li class="step"><span class="n">2</span><div class="t">Turn on <b>Developer mode</b>, the switch on that page.</div></li>
+        <li class="step"><span class="n">3</span><div class="t">Click <b>Load unpacked</b> and choose the folder MK Downloader opens for you.</div></li>
+        <li class="step"><span class="n">4</span><div class="t"><b>Leave that folder where it is.</b> If you move or delete it, the button stops.</div></li>
+        <li class="step"><span class="n">5</span><div class="t">Your browser may show a popup about developer-mode extensions. Close it. <b>Do not</b> turn Developer mode off.</div></li>
+      </ol>
+      <figure data-drawing="bubble"></figure>
+    </div>
+    <p class="keep"><b>Keep MK Downloader running.</b> It waits in the tray next to the clock, and the app shows your browser as Connected when all is well.</p>
+  </section>
+
+  <section class="card" data-section="tips">
+    <h2>Good to know</h2>
+    <ul class="tips">
+      <li class="tip"><b>Press play first, then click the blue button.</b> Some players only show their video once it plays.</li>
+      <li class="tip"><b>A site that asks for a sign-in:</b> sign in there in your browser first, then use the blue button. MK Downloader never asks for your password.</li>
+      <li class="tip"><b>Never works:</b> protected (DRM) video and music. You may only save what you are allowed to save.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p><b>No blue button?</b> Check that MK Downloader is running and Developer mode is still on. You can always paste the link into the app instead.</p>
+  </footer>
+</article>
+
+<!-- ============================== Arabic ============================== -->
+<article class="page" lang="ar" dir="rtl">
+  <header class="top">
+    <span class="mark" data-drawing="mark"></span>
+    <div class="title"><div class="brand"><bdi>MK Downloader</bdi></div><h1>دليل التثبيت</h1></div>
+    <div class="version">الإصدار <span class="latin">{{version}}</span></div>
+  </header>
+  <p class="lead">الصق رابطًا، أو اضغط الزر الأزرق في صفحة فيها فيديو، واحفظه فيديو <b><bdi>MP4</bdi></b> أو صوتًا <b><bdi>MP3</bdi></b>. يظهر <bdi>Windows</bdi> و<bdi>macOS</bdi> تحذيرًا واحدًا في المرة الأولى: اتبع الخطوات الخاصة بجهازك.</p>
+
+  <section class="card" data-section="windows">
+    <h2>على <bdi>Windows</bdi></h2>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><div class="t">افتح الملف <span class="file">MK-Downloader-{{version}}-win-x64.exe</span></div></li>
+      <li class="step"><span class="n">2</span><div class="t">يظهر مربع أزرق عنوانه «<bdi>Windows protected your PC</bdi>». هذا طبيعي لأن البرنامج غير موقَّع. اضغط <b><bdi>More info</bdi> (مزيد من المعلومات)</b>، ثم <b><bdi>Run anyway</bdi> (تشغيل على أي حال)</b>.
+        <div class="pair">
+          <figure><span data-drawing="smartscreen-1"></span><figcaption>أولًا اضغط <b><bdi>More info</bdi></b></figcaption></figure>
+          <span class="then" data-drawing="then"></span>
+          <figure><span data-drawing="smartscreen-2"></span><figcaption>ثم اضغط <b><bdi>Run anyway</bdi></b></figcaption></figure>
+        </div>
+      </div></li>
+      <li class="step"><span class="n">3</span><div class="t">يثبت البرنامج نفسه تلقائيًا ثم يفتح. من الآن يبقى <bdi>MK Downloader</bdi> بجوار الساعة، ويبدأ مع <bdi>Windows</bdi>.</div></li>
+    </ol>
+  </section>
+
+  <section class="card" data-section="mac">
+    <h2>على <bdi>Mac</bdi>، إذا بنيت البرنامج بنفسك</h2>
+    <div class="mac-row">
+      <ol class="steps">
+        <li class="step"><span class="n">1</span><div class="t">افتح الملف <span class="file">MK-Downloader-{{macVersion}}-mac-universal.dmg</span> ثم اسحب <bdi>MK Downloader</bdi> إلى مجلد <b><bdi>Applications</bdi> (التطبيقات)</b>.</div></li>
+        <li class="step"><span class="n">2</span><div class="t">افتح <bdi>MK Downloader</bdi> من مجلد <bdi>Applications</bdi>. تظهر رسالة تقول إنه تعذر على <bdi>Apple</bdi> التحقق منه. اضغط <b><bdi>Done</bdi> (تم)</b>، <span class="note">وليس <bdi>Move to Trash</bdi> (نقل إلى المهملات)</span>.</div></li>
+      </ol>
+      <figure data-drawing="dmg"></figure>
+    </div>
+    <div class="mac-row">
+      <ol class="steps">
+        <li class="step"><span class="n">3</span><div class="t">افتح <b><bdi>System Settings</bdi> (إعدادات النظام)</b>، واختر <b><bdi>Privacy &amp; Security</bdi> (الخصوصية والأمن)</b>، ثم انزل إلى أسفل الصفحة واضغط <b><bdi>Open Anyway</bdi> (فتح على أية حال)</b>.</div></li>
+        <li class="step"><span class="n">4</span><div class="t">اضغط <b><bdi>Open Anyway</bdi> (فتح على أية حال)</b> مرة أخرى، واكتب كلمة سر جهاز <bdi>Mac</bdi>. هذا مطلوب في المرة الأولى فقط.</div></li>
+      </ol>
+      <figure data-drawing="privacy"></figure>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><b>لماذا يظهر التحذير؟</b> ليس للبرنامج شهادة مدفوعة، لذلك يسأل <bdi>Windows</bdi> و<bdi>macOS</bdi> مرة واحدة.</p>
+    <p>الفيديو المحمي (<bdi>DRM</bdi>) لا يُنزَّل أبدًا.</p>
+  </footer>
+</article>
+
+<article class="page" lang="ar" dir="rtl">
+  <header class="top">
+    <span class="mark" data-drawing="mark"></span>
+    <div class="title"><div class="brand"><bdi>MK Downloader</bdi></div><h1>الزر الأزرق</h1></div>
+    <div class="version">الإصدار <span class="latin">{{version}}</span></div>
+  </header>
+  <p class="lead">يظهر في <bdi>Chrome</bdi> و<bdi>Edge</bdi> و<bdi>Brave</bdi> زر أزرق صغير في الصفحات التي فيها فيديو. ضغطة واحدة ترسل الفيديو إلى <bdi>MK Downloader</bdi>.</p>
+
+  <section class="card" data-section="bubble">
+    <h2>أضف الزر الأزرق (مرة واحدة)</h2>
+    <div class="bubble-row">
+      <ol class="steps">
+        <li class="step"><span class="n">1</span><div class="t">في <bdi>MK Downloader</bdi> اضغط <b>«إضافة الزر الأزرق»</b> واختر متصفحك، ثم افتح صفحة الإضافات كما تقول الخطوة الأولى.</div></li>
+        <li class="step"><span class="n">2</span><div class="t">شغّل مفتاح <b><bdi>Developer mode</bdi> (وضع مطوّر البرامج)</b> في تلك الصفحة.</div></li>
+        <li class="step"><span class="n">3</span><div class="t">اضغط <b><bdi>Load unpacked</bdi> (تحميل إضافة تم فك حزمتها)</b> واختر المجلد الذي يفتحه لك <bdi>MK Downloader</bdi>.</div></li>
+        <li class="step"><span class="n">4</span><div class="t"><b>اترك ذلك المجلد في مكانه.</b> إذا نقلته أو حذفته توقف الزر الأزرق.</div></li>
+        <li class="step"><span class="n">5</span><div class="t">قد يعرض المتصفح إشعارًا عن إضافات وضع المطوّر. أغلقه، و<b>لا</b> تطفئ <bdi>Developer mode</bdi>.</div></li>
+      </ol>
+      <figure data-drawing="bubble"></figure>
+    </div>
+    <p class="keep"><b>أبقِ <bdi>MK Downloader</bdi> يعمل.</b> يبقى بجوار الساعة، وعندما ينجح الإعداد يظهر المتصفح في البرنامج على أنه متصل.</p>
+  </section>
+
+  <section class="card" data-section="tips">
+    <h2>مفيد أن تعرف</h2>
+    <ul class="tips">
+      <li class="tip"><b>اضغط تشغيل أولًا، ثم اضغط الزر الأزرق.</b> بعض المشغّلات لا تُظهر الفيديو إلا بعد أن يبدأ.</li>
+      <li class="tip"><b>موقع يطلب تسجيل الدخول:</b> سجّل الدخول إليه في المتصفح أولًا ثم اضغط الزر الأزرق. لا يطلب <bdi>MK Downloader</bdi> كلمة سرك أبدًا.</li>
+      <li class="tip"><b>لا يعمل أبدًا:</b> الفيديو والصوت المحميان (<bdi>DRM</bdi>). احفظ فقط ما يحق لك حفظه.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p><b>لا يظهر الزر الأزرق؟</b> تأكد أن <bdi>MK Downloader</bdi> يعمل وأن <bdi>Developer mode</bdi> ما زال مشغّلًا. ويمكنك دائمًا لصق الرابط في البرنامج بدلًا من ذلك.</p>
+  </footer>
+</article>
+
+<!-- ============================== Drawings ============================== -->
+<!-- Window shapes and the real button labels only: no logos, no screenshots. Labels stay in English on both pages. -->
+
+<template id="mark">
+  <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+</template>
+
+<template id="then">
+  <svg viewBox="0 0 28 20" width="28" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h21"/><path d="m17 3 7 7-7 7"/></svg>
+</template>
+
+<!-- SmartScreen, first state: the "More info" link -->
+<template id="smartscreen-1">
+  <svg viewBox="0 0 270 154" aria-hidden="true">
+    <rect class="ss-bg" width="270" height="154" rx="3"/>
+    <path d="M250 12l8 8m0-8l-8 8" stroke="#fff" stroke-width="1.4" opacity=".8"/>
+    <text class="ss-title" x="18" y="42">Windows protected your PC</text>
+    <rect class="ss-text" x="18" y="58" width="226" height="5" rx="2.5"/>
+    <rect class="ss-text" x="18" y="69" width="186" height="5" rx="2.5"/>
+    <text class="ss-link" x="18" y="101">More info</text>
+    <rect class="ss-ring" x="9" y="83" width="84" height="27" rx="13.5"/>
+    <g class="d-badge"><circle cx="92" cy="83" r="11"/><text x="92" y="87.5">2</text></g>
+    <rect class="ss-button" x="176" y="114" width="80" height="27" rx="1"/>
+    <text class="ss-label" x="216" y="132">Don’t run</text>
+  </svg>
+</template>
+
+<!-- SmartScreen, second state: "Run anyway" has appeared -->
+<template id="smartscreen-2">
+  <svg viewBox="0 0 270 154" aria-hidden="true">
+    <rect class="ss-bg" width="270" height="154" rx="3"/>
+    <path d="M250 12l8 8m0-8l-8 8" stroke="#fff" stroke-width="1.4" opacity=".8"/>
+    <text class="ss-title" x="18" y="42">Windows protected your PC</text>
+    <rect class="ss-text" x="18" y="58" width="226" height="5" rx="2.5"/>
+    <rect class="ss-text" x="18" y="69" width="186" height="5" rx="2.5"/>
+    <rect class="ss-text" x="18" y="83" width="150" height="5" rx="2.5"/>
+    <rect class="ss-text" x="18" y="93" width="120" height="5" rx="2.5"/>
+    <rect class="ss-button" x="84" y="114" width="84" height="27" rx="1"/>
+    <text class="ss-label" x="126" y="132">Run anyway</text>
+    <rect class="ss-ring" x="77" y="107" width="98" height="41" rx="6"/>
+    <g class="d-badge"><circle cx="77" cy="107" r="11"/><text x="77" y="111.5">2</text></g>
+    <rect class="ss-button" x="176" y="114" width="80" height="27" rx="1"/>
+    <text class="ss-label" x="216" y="132">Don’t run</text>
+  </svg>
+</template>
+
+<!-- The window the .dmg opens: drag the app onto Applications -->
+<template id="dmg">
+  <svg viewBox="0 0 286 176" aria-hidden="true">
+    <rect class="d-frame" x=".5" y=".5" width="285" height="175" rx="9"/>
+    <path class="d-bar" d="M1 10a9 9 0 0 1 9-9h266a9 9 0 0 1 9 9v13H1z"/>
+    <circle class="d-dot" cx="12" cy="12" r="3.2"/><circle class="d-dot" cx="22" cy="12" r="3.2"/><circle class="d-dot" cx="32" cy="12" r="3.2"/>
+    <text class="d-small" x="143" y="15.5" text-anchor="middle">MK Downloader</text>
+    <line class="d-rule" x1="1" y1="23.5" x2="285" y2="23.5"/>
+    <!-- the app -->
+    <rect class="d-accent" x="44" y="50" width="58" height="58" rx="14"/>
+    <g transform="translate(55 61) scale(1.5)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></g>
+    <text class="d-label" x="73" y="128" text-anchor="middle">MK Downloader</text>
+    <!-- Applications folder -->
+    <path d="M186 56a4 4 0 0 1 4-4h16l5 6h29a4 4 0 0 1 4 4v42a4 4 0 0 1-4 4h-50a4 4 0 0 1-4-4z" fill="var(--tint)" stroke="var(--blue)" stroke-width="1.5"/>
+    <line x1="187" y1="66" x2="243" y2="66" stroke="var(--blue)" stroke-width="1" opacity=".5"/>
+    <text class="d-label" x="215" y="128" text-anchor="middle">Applications</text>
+    <!-- drag arrow -->
+    <path d="M114 79h52" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
+    <path d="m158 70 9 9-9 9" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="d-badge"><circle cx="140" cy="60" r="11"/><text x="140" y="64.5">1</text></g>
+    <text class="d-small" x="143" y="158" text-anchor="middle">Drag MK Downloader into Applications</text>
+  </svg>
+</template>
+
+<!-- System Settings, Privacy & Security, scrolled to the bottom -->
+<template id="privacy">
+  <svg viewBox="0 0 286 176" aria-hidden="true">
+    <rect class="d-frame" x=".5" y=".5" width="285" height="175" rx="9"/>
+    <path class="d-bar" d="M1 10a9 9 0 0 1 9-9h98v174H10a9 9 0 0 1-9-9z"/>
+    <line class="d-rule" x1="108.5" y1="1" x2="108.5" y2="175"/>
+    <circle class="d-dot" cx="12" cy="12" r="3.2"/><circle class="d-dot" cx="22" cy="12" r="3.2"/><circle class="d-dot" cx="32" cy="12" r="3.2"/>
+    <rect x="8" y="24" width="92" height="13" rx="6.5" fill="#fff" stroke="var(--line)"/>
+    <rect class="d-line" x="12" y="48" width="56" height="5" rx="2.5"/>
+    <rect class="d-line" x="12" y="62" width="64" height="5" rx="2.5"/>
+    <rect class="d-line" x="12" y="76" width="48" height="5" rx="2.5"/>
+    <rect class="d-accent" x="5" y="87" width="99" height="20" rx="5"/>
+    <text x="10" y="101" style="font:650 10.6px var(--text);fill:#fff">Privacy &amp; Security</text>
+    <rect class="d-line" x="12" y="119" width="60" height="5" rx="2.5"/>
+    <rect class="d-line" x="12" y="133" width="52" height="5" rx="2.5"/>
+    <rect class="d-line" x="12" y="147" width="66" height="5" rx="2.5"/>
+    <text class="d-label" x="118" y="23" style="font-size:13px;font-weight:700">Privacy &amp; Security</text>
+    <rect class="d-soft" x="118" y="34" width="154" height="38" rx="6"/>
+    <rect class="d-line" x="126" y="44" width="90" height="5" rx="2.5"/>
+    <rect class="d-line" x="126" y="57" width="116" height="5" rx="2.5"/>
+    <rect class="d-soft" x="118" y="80" width="154" height="26" rx="6"/>
+    <rect class="d-line" x="126" y="90" width="70" height="5" rx="2.5"/>
+    <rect class="d-soft" x="118" y="114" width="154" height="54" rx="6"/>
+    <rect class="d-line" x="126" y="123" width="120" height="5" rx="2.5"/>
+    <rect class="d-line" x="126" y="133" width="80" height="5" rx="2.5"/>
+    <rect x="172" y="142" width="94" height="21" rx="5" fill="#fff" stroke="var(--edge)"/>
+    <text class="d-label" x="219" y="156.5" text-anchor="middle">Open Anyway</text>
+    <rect class="d-halo" x="166" y="136" width="106" height="33" rx="9"/>
+    <g class="d-badge"><circle cx="166" cy="136" r="11"/><text x="166" y="140.5">3</text></g>
+    <rect x="278" y="30" width="3" height="140" rx="1.5" fill="var(--line)"/>
+    <rect x="278" y="128" width="3" height="40" rx="1.5" fill="var(--edge)"/>
+  </svg>
+</template>
+
+<!-- A video page with the blue bubble on it -->
+<template id="bubble">
+  <svg viewBox="0 0 170 110" aria-hidden="true">
+    <rect class="d-frame" x=".5" y=".5" width="169" height="109" rx="8"/>
+    <path class="d-bar" d="M1 9a8 8 0 0 1 8-8h152a8 8 0 0 1 8 8v10H1z"/>
+    <circle class="d-dot" cx="10" cy="10" r="2.2"/><circle class="d-dot" cx="17" cy="10" r="2.2"/><circle class="d-dot" cx="24" cy="10" r="2.2"/>
+    <rect class="d-soft" x="33" y="4.5" width="128" height="11" rx="5.5"/>
+    <line class="d-rule" x1="1" y1="19.5" x2="169" y2="19.5"/>
+    <rect x="12" y="28" width="146" height="70" rx="5" fill="#d9dde2"/>
+    <path d="M78 52v22l18-11z" fill="#fff"/>
+    <circle class="d-halo" cx="138" cy="44" r="18"/>
+    <circle cx="138" cy="44" r="13" fill="var(--blue)" stroke="#fff" stroke-width="2"/>
+    <g transform="translate(131.5 37.5) scale(.54)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></g>
+  </svg>
+</template>
+
+<script>
+  for (const slot of document.querySelectorAll('[data-drawing]')) {
+    const source = document.getElementById(slot.dataset.drawing);
+    if (source) slot.replaceChildren(source.content.cloneNode(true));
+  }
+</script>
+</body>
+</html>
